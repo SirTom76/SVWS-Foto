@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+release/
+*.local
+.DS_Store
+
+# Lokale Arbeitsordner (nicht im Repo)
+screenshots-tmp/
+
+# MediaPipe-WASM-Runtime: Vendor-Content aus @mediapipe/tasks-vision, wird per
+# scripts/copy-mediapipe-wasm.mjs (postinstall/build) erzeugt. Das BlazeFace-Modell
+# unter public/models/ bleibt dagegen im Repo.
+public/mediapipe/wasm/
