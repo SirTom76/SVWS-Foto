@@ -2,7 +2,7 @@
 
 ## Status
 
-Akzeptiert
+Ersetzt durch [ADR 0017](0017-design-system.md) (Design-System der SVWS-Apps).
 
 ## Kontext
 

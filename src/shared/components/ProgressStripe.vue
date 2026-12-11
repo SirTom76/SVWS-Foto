@@ -36,13 +36,13 @@ const clipToFill = computed(() => `inset(0 ${100 - percent.value}% 0 0)`);
   position: relative;
   width: 100%;
   height: 1.25rem;
-  background: var(--p-content-border-color, #e5e7eb);
+  background: var(--app-border);
   border-radius: 4px;
   overflow: hidden;
 }
 .stripe__fill {
   height: 100%;
-  background: var(--p-primary-color, #3b82f6);
+  background: var(--accent);
   transition: width 0.15s linear;
 }
 .stripe__label {
@@ -54,18 +54,13 @@ const clipToFill = computed(() => `inset(0 ${100 - percent.value}% 0 0)`);
   font-size: 0.75rem;
   /* Auf der leeren Spur die normale Textfarbe — im Hellmodus dunkel, im
      Dunkelmodus ohnehin weiß. */
-  color: var(--p-text-color, #334155);
+  color: var(--app-ink);
 }
 .stripe__label--on-fill {
   /* Auf dem Balken die Gegenfarbe zur Füllung. */
-  color: var(--p-primary-contrast-color, #fff);
+  color: var(--foto-accent-ink);
   /* Gleiche Dauer und Kurve wie die Füllbreite, damit Kante und Farbwechsel
      nicht auseinanderlaufen. */
   transition: clip-path 0.15s linear;
-}
-/* Im Dunkelmodus bleibt die Prozentzahl durchgehend weiß — auch auf dem
-   Balken, wo die Gegenfarbe des Themes sonst dunkel wäre. */
-html.app-dark .stripe__label {
-  color: #fff;
 }
 </style>

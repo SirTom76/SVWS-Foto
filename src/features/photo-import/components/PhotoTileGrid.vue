@@ -46,7 +46,7 @@ function isPulsing(tile: PhotoTileViewModel): boolean {
 }
 .empty {
   grid-column: 1 / -1;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
   text-align: center;
   margin-top: 2rem;
 }

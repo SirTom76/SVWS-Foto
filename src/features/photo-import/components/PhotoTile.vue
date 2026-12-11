@@ -70,14 +70,14 @@ function onDragStart(event: DragEvent): void {
   border-radius: 6px;
   padding: 0.25rem;
   cursor: grab;
-  background: var(--p-content-background, #fff);
+  background: var(--surface);
   /* Offscreen-Kacheln nicht rendern/dekodieren -> flüssiges Scrollen. */
   content-visibility: auto;
   contain-intrinsic-size: auto 12rem;
 }
 /* Grüner Rahmen nur für die aktuell gewählte Kachel. */
 .photo-tile--selected {
-  border-color: var(--p-green-500, #22c55e);
+  border-color: var(--foto-ok);
 }
 /* Gelb pulsierender Rahmen zeigt die Verknüpfung Foto ↔ Zeile. Der Schatten
    liegt INNEN (inset), damit er auch bei Kacheln am linken Rand nicht vom
@@ -120,17 +120,17 @@ function onDragStart(event: DragEvent): void {
 }
 .check {
   right: 0.25rem;
-  background: var(--p-green-500, #22c55e);
+  background: var(--foto-ok);
 }
 .edited {
   left: 0.25rem;
-  background: var(--p-orange-500, #f97316);
+  background: var(--foto-edited);
 }
 /* Entkoppelt (zum Löschen markiert): roter, durchgestrichener Pfeil an Stelle
    des grünen Hakens (oben rechts). */
 .decoupled-mark {
   right: 0.25rem;
-  background: var(--p-red-500, #ef4444);
+  background: var(--foto-danger);
 }
 .decoupled-mark i {
   position: relative;
@@ -161,10 +161,10 @@ figcaption {
   border-radius: 50%;
 }
 .dot--assigned {
-  background: var(--p-green-500, #22c55e);
+  background: var(--foto-ok);
 }
 .dot--open {
-  background: var(--p-red-500, #ef4444);
+  background: var(--foto-danger);
 }
 .name {
   overflow: hidden;

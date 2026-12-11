@@ -152,9 +152,9 @@ async function onSave(): Promise<void> {
 .hint {
   font-size: 0.8rem;
   line-height: 1.35;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 .hint--warn {
-  color: var(--p-orange-500, #f97316);
+  color: var(--foto-warning);
 }
 </style>

@@ -32,9 +32,9 @@ const schoolYear = useSchoolYearStore();
   padding: 0.15rem 0.6rem;
   min-height: 1.6rem;
   font-size: 0.78rem;
-  color: var(--p-text-muted-color, #6c757d);
-  background: var(--brand-chrome-bg);
-  border-top: 1px solid var(--brand-chrome-border);
+  color: var(--foto-muted);
+  background: var(--foto-chrome-bg);
+  border-top: 1px solid var(--foto-chrome-border);
 }
 .spacer {
   flex: 1;
@@ -50,6 +50,6 @@ const schoolYear = useSchoolYearStore();
   font-size: 0.72rem;
 }
 .readonly {
-  color: var(--brand-warning);
+  color: var(--foto-warning);
 }
 </style>

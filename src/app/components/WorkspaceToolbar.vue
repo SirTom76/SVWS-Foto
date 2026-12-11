@@ -63,8 +63,8 @@ const { isDark, toggle: toggleTheme } = useTheme();
   gap: 0.15rem;
   padding: 0.2rem 0.4rem;
   min-height: 2.4rem;
-  background: var(--brand-chrome-bg);
-  border-bottom: 1px solid var(--brand-chrome-border);
+  background: var(--foto-chrome-bg);
+  border-bottom: 1px solid var(--foto-chrome-border);
   cursor: default;
 }
 .spacer {
@@ -76,7 +76,7 @@ const { isDark, toggle: toggleTheme } = useTheme();
   width: 1px;
   align-self: stretch;
   margin: 0.35rem 0.4rem;
-  background: var(--brand-chrome-border);
+  background: var(--foto-chrome-border);
 }
 .brand {
   display: flex;

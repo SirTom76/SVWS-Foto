@@ -70,7 +70,7 @@ const CORNERS: readonly FrameCorner[] = ['nw', 'ne', 'sw', 'se'];
 }
 .frame {
   position: absolute;
-  border: 2px dashed var(--p-primary-color, #3b82f6);
+  border: 2px dashed var(--accent);
   /* Abdunkeln außerhalb des Rahmens (wie zuvor). */
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
   pointer-events: auto;
@@ -81,7 +81,7 @@ const CORNERS: readonly FrameCorner[] = ['nw', 'ne', 'sw', 'se'];
   position: absolute;
   width: 14px;
   height: 14px;
-  background: var(--p-primary-color, #3b82f6);
+  background: var(--accent);
   border: 2px solid #fff;
   border-radius: 3px;
   pointer-events: auto;

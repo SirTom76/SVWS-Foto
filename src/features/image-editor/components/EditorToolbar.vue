@@ -123,7 +123,7 @@ const nudges = [-5, -1, 1, 5];
 .angle {
   min-width: 3rem;
   padding: 0.2rem 0.4rem;
-  border: 1px solid var(--p-content-border-color, #dee2e6);
+  border: 1px solid var(--app-border);
   border-radius: 4px;
   background: transparent;
   color: inherit;
@@ -137,11 +137,11 @@ const nudges = [-5, -1, 1, 5];
 .divider {
   width: 1px;
   align-self: stretch;
-  background: var(--p-content-border-color, #dee2e6);
+  background: var(--app-border);
   margin: 0 0.25rem;
 }
 .resolution {
   font-size: 0.85rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 </style>

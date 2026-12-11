@@ -43,7 +43,7 @@ const emit = defineEmits<{ 'update:visible': [value: boolean] }>();
 }
 .legal-dialog__error {
   margin: 0;
-  color: var(--p-red-500, #dc2626);
+  color: var(--foto-danger);
 }
 .legal-dialog__content {
   max-height: 60vh;
@@ -65,6 +65,6 @@ const emit = defineEmits<{ 'update:visible': [value: boolean] }>();
   margin: 0 0 0.75rem;
 }
 .legal-dialog__content :deep(a) {
-  color: var(--p-primary-color);
+  color: var(--accent);
 }
 </style>

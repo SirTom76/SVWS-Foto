@@ -16,26 +16,44 @@ export interface ThemeController {
 }
 
 /**
- * Schlüssel im localStorage. Der frühe Inline-Anwender in index.html liest
- * denselben Schlüssel, damit das Theme schon vor dem ersten Paint sitzt
- * (kein Blitz) – deshalb hier bewusst localStorage und nicht der (asynchrone)
- * Einstellungsspeicher.
+ * Schlüssel im localStorage — derselbe wie in allen SVWS-Apps (ADR 0017). Der frühe
+ * Inline-Anwender in index.html liest ihn ebenfalls, damit das Theme schon vor dem
+ * ersten Paint sitzt (kein Blitz) – deshalb hier bewusst localStorage und nicht der
+ * (asynchrone) Einstellungsspeicher.
  */
-const STORAGE_KEY = 'svws-theme';
+const STORAGE_KEY = 'dark-mode';
 
-/** Klasse am <html>, auf die der PrimeVue-darkModeSelector reagiert. */
-const DARK_CLASS = 'app-dark';
+/** Früherer Schlüssel von SVWS Foto; ein Wert dort wird einmalig übernommen. */
+const LEGACY_STORAGE_KEY = 'svws-theme';
+
+/** Klasse am <html>, auf die der PrimeVue-darkModeSelector reagiert (ADR 0017). */
+const DARK_CLASS = 'dark';
 
 // Modul-Singleton: alle Komponenten teilen sich denselben Theme-Zustand.
 const mode = ref<ThemeMode>(readStoredMode());
 let mediaQuery: MediaQueryList | null = null;
 let initialized = false;
 
-/** Liest den gespeicherten Modus; unbekannte Werte fallen auf 'system' zurück. */
+/** Prüft, ob ein gespeicherter Wert ein gültiger Modus ist. */
+function isThemeMode(value: string | null): value is ThemeMode {
+  return value === 'light' || value === 'dark' || value === 'system';
+}
+
+/**
+ * Liest den gespeicherten Modus; unbekannte Werte fallen auf 'system' zurück. Fehlt der
+ * gemeinsame Schlüssel, wird ein Wert unter dem früheren Schlüssel übernommen und dieser
+ * entfernt.
+ */
 function readStoredMode(): ThemeMode {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
-    if (value === 'light' || value === 'dark' || value === 'system') return value;
+    if (isThemeMode(value)) return value;
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
+    if (isThemeMode(legacy)) {
+      localStorage.setItem(STORAGE_KEY, legacy);
+      return legacy;
+    }
   } catch {
     /* localStorage kann in seltenen Umgebungen fehlen – dann System-Default. */
   }
@@ -52,7 +70,7 @@ function resolveDark(current: ThemeMode): boolean {
   return current === 'dark' || (current === 'system' && prefersDark());
 }
 
-/** Setzt/entfernt die .app-dark-Klasse am <html> – PrimeVue folgt automatisch. */
+/** Setzt/entfernt die .dark-Klasse am <html> – PrimeVue folgt automatisch. */
 function applyToDom(current: ThemeMode): void {
   if (typeof document === 'undefined') return;
   document.documentElement.classList.toggle(DARK_CLASS, resolveDark(current));

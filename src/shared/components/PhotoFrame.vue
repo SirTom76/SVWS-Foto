@@ -37,7 +37,7 @@ defineProps<{
 }
 figcaption {
   font-size: 0.75rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 .body {
   position: relative;
@@ -46,10 +46,10 @@ figcaption {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--p-content-border-color, #dee2e6);
+  border: 1px solid var(--app-border);
   border-radius: 6px;
   overflow: hidden;
-  background: var(--p-content-background, #fff);
+  background: var(--surface);
 }
 /* Absolut positioniert -> verändert nie die Boxgröße. `contain` zeigt das
    Foto vollständig, in die Höhe der Box eingepasst (nichts abgeschnitten). */

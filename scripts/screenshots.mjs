@@ -54,7 +54,7 @@ async function oeffneSeite(browser) {
     permissions: ['camera'],
   });
   await context.addInitScript(() => {
-    localStorage.setItem('svws-theme', 'light');
+    localStorage.setItem('dark-mode', 'light');
     // Ohne Ordnerdialog des Systems: die App fällt auf das Eingabefeld zurück, das Playwright bedient.
     delete window.showDirectoryPicker;
   });

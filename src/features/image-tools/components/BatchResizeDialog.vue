@@ -95,7 +95,7 @@ function onVisible(value: boolean): void {
 }
 .path {
   font-size: 0.8rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

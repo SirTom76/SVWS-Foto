@@ -188,6 +188,6 @@ function onDragStart(event: DragEvent): void {
 .shot figcaption {
   font-size: 0.75rem;
   line-height: 1.25;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 </style>

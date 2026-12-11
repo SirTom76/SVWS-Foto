@@ -34,7 +34,7 @@ describe('useTheme', () => {
     const { mode, isDark } = useTheme();
     expect(mode.value).toBe('system');
     expect(isDark.value).toBe(false);
-    expect(document.documentElement.classList.contains('app-dark')).toBe(false);
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
   });
 
   it('erkennt dunkles OS im system-Modus', async () => {
@@ -42,7 +42,7 @@ describe('useTheme', () => {
     const { useTheme } = await loadFresh();
     const { isDark } = useTheme();
     expect(isDark.value).toBe(true);
-    expect(document.documentElement.classList.contains('app-dark')).toBe(true);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 
   it('toggle setzt feste Dunkel-Wahl, ergänzt die Klasse und persistiert', async () => {
@@ -51,8 +51,8 @@ describe('useTheme', () => {
     toggle();
     expect(mode.value).toBe('dark');
     expect(isDark.value).toBe(true);
-    expect(document.documentElement.classList.contains('app-dark')).toBe(true);
-    expect(localStorage.getItem('svws-theme')).toBe('dark');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('dark-mode')).toBe('dark');
   });
 
   it('setMode("light") entfernt die Klasse wieder', async () => {
@@ -60,15 +60,31 @@ describe('useTheme', () => {
     const { setMode } = useTheme();
     setMode('dark');
     setMode('light');
-    expect(document.documentElement.classList.contains('app-dark')).toBe(false);
-    expect(localStorage.getItem('svws-theme')).toBe('light');
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(localStorage.getItem('dark-mode')).toBe('light');
   });
 
   it('stellt die gespeicherte Wahl beim Start wieder her', async () => {
+    localStorage.setItem('dark-mode', 'dark');
+    const { useTheme } = await loadFresh();
+    const { mode } = useTheme();
+    expect(mode.value).toBe('dark');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+
+  it('übernimmt einen Wert unter dem früheren Schlüssel und entfernt ihn', async () => {
     localStorage.setItem('svws-theme', 'dark');
     const { useTheme } = await loadFresh();
     const { mode } = useTheme();
     expect(mode.value).toBe('dark');
-    expect(document.documentElement.classList.contains('app-dark')).toBe(true);
+    expect(localStorage.getItem('dark-mode')).toBe('dark');
+    expect(localStorage.getItem('svws-theme')).toBeNull();
+  });
+
+  it('der gemeinsame Schlüssel hat Vorrang vor dem früheren', async () => {
+    localStorage.setItem('dark-mode', 'light');
+    localStorage.setItem('svws-theme', 'dark');
+    const { useTheme } = await loadFresh();
+    expect(useTheme().mode.value).toBe('light');
   });
 });

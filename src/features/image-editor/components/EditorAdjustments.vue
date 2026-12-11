@@ -101,7 +101,7 @@ function onSlide(name: keyof PhotoAdjustments, value: number | number[]): void {
 }
 .hint {
   font-size: 0.75rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 .row {
   display: flex;
@@ -116,6 +116,6 @@ function onSlide(name: keyof PhotoAdjustments, value: number | number[]): void {
   text-align: right;
   font-variant-numeric: tabular-nums;
   font-size: 0.85rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 </style>

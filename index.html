@@ -11,20 +11,20 @@
       Kritisches CSS gegen den "weißen Blitz":
       Der leere WebView ist standardmäßig weiß. Diese Regeln färben den
       Hintergrund SOFORT (bevor Vite/Vue/PrimeVue laden). Der Hintergrund folgt
-      der Klasse .app-dark am <html>, die das Skript unten früh setzt – so passt
-      die Farbe zur GESPEICHERTEN Wahl, nicht nur zum OS. Werte nahe an den
-      Lara-Flächen, damit der Übergang unsichtbar ist.
+      der Klasse .dark am <html>, die das Skript unten früh setzt – so passt
+      die Farbe zur GESPEICHERTEN Wahl, nicht nur zum OS. Werte aus dem Hintergrund
+      der SVWS-Apps (ADR 0017), damit der Übergang unsichtbar ist.
     -->
     <style>
       html,
       body {
         margin: 0;
         height: 100%;
-        background: #f8fafc; /* Lara-Fläche hell */
+        background: #edfbf4; /* --bg-a hell */
       }
-      html.app-dark,
-      html.app-dark body {
-        background: #0b1220; /* Lara-Fläche dunkel => kein heller Blitz */
+      html.dark,
+      html.dark body {
+        background: #091c19; /* --bg-a dunkel => kein heller Blitz */
       }
     </style>
     <script>
@@ -32,11 +32,11 @@
       // Muss zur Logik in shared/composables/useTheme.ts passen (Schlüssel/Klasse).
       (function () {
         try {
-          var mode = localStorage.getItem('svws-theme') || 'system';
+          var mode = localStorage.getItem('dark-mode') || localStorage.getItem('svws-theme') || 'system';
           var dark =
             mode === 'dark' ||
             (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          if (dark) document.documentElement.classList.add('app-dark');
+          if (dark) document.documentElement.classList.add('dark');
         } catch (e) {
           /* localStorage/matchMedia nicht verfügbar => heller Standard. */
         }

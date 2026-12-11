@@ -39,7 +39,7 @@ Aus den [ADRs](#adr-übersicht):
 | Baustein | Wahl |
 |---|---|
 | Frontend | Vue 3 (`<script setup lang="ts">`), TypeScript `strict` |
-| UI | PrimeVue 4, Preset Lara mit Akzent „Dark Blue“, eigener Dunkelmodus |
+| UI | PrimeVue 4, Design-System der SVWS-Apps (Aura, Emerald), Dunkelmodus |
 | Zustand | Pinia |
 | Routing | Vue Router mit Hash-History |
 | Build | Vite (`base: './'`) |
@@ -354,7 +354,8 @@ Die Architekturentscheidungen stehen in [`docs/adr/`](docs/adr/):
 | [0013](docs/adr/0013-drehrichtung-punktwert.md) | Drehrichtung über den Punktwert der Gesichtserkennung |
 | [0014](docs/adr/0014-zuschnitt-geschaetzter-scheitel.md) | Zuschnitt über den geschätzten Scheitel |
 | [0015](docs/adr/0015-keine-bildautomatik.md) | Keine automatische Belichtungs- und Farbkorrektur |
-| [0016](docs/adr/0016-design.md) | Design: PrimeVue Lara mit Akzent „Dark Blue“ |
+| [0016](docs/adr/0016-design.md) | Design: PrimeVue Lara mit Akzent „Dark Blue“ (ersetzt durch 0017) |
+| [0017](docs/adr/0017-design-system.md) | Design-System der SVWS-Apps (Aura, Emerald) |
 
 ## Hinweise für Beiträge
 

@@ -39,7 +39,7 @@ const emit = defineEmits<{ 'delete-filtered': [] }>();
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 .count .spacer {
   flex: 1;

@@ -39,6 +39,6 @@ const variante = computed<'weiblich' | 'maennlich' | 'divers'>(() => {
 .silhouette {
   width: 60%;
   max-height: 100%;
-  fill: var(--p-surface-400, #9ca3af);
+  fill: var(--foto-placeholder);
 }
 </style>

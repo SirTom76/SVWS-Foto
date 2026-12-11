@@ -23,9 +23,9 @@ withDefaults(defineProps<{ isPositive: boolean; title?: string }>(), { title: ''
   border-radius: 50%;
 }
 .status-icon--positive {
-  background-color: var(--p-green-500, #22c55e);
+  background-color: var(--foto-ok);
 }
 .status-icon--negative {
-  background-color: var(--p-red-500, #ef4444);
+  background-color: var(--foto-danger);
 }
 </style>

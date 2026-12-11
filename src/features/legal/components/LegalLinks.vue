@@ -44,12 +44,12 @@ function openImpressum(): void {
   background: none;
   font: inherit;
   font-size: 0.85rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
   text-decoration: none;
   cursor: pointer;
 }
 .legal-links__item:hover {
-  color: var(--p-primary-color);
+  color: var(--accent);
   text-decoration: underline;
 }
 </style>

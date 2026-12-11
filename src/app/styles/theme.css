@@ -1,58 +1,60 @@
 /* =============================================================================
-   Desktop-Theme für SVWS Foto
+   Design-System der SVWS-Apps (ADR 0017) für SVWS Foto
    -----------------------------------------------------------------------------
-   Ergänzt das PrimeVue-"Lara"-Preset (siehe app/plugins/primevue.ts) um die
-   Details, die eine *native Desktop-App* von einer *Website* unterscheiden:
+   Die Farben stehen als eigene CSS-Variablen unter ":root" (hell) und
+   ":root.dark" (dunkel) — keine Abhängigkeit von PrimeVue-internen Tokens.
+   Die Namen ohne Präfix (--accent, --surface, --app-*) sind die gemeinsame
+   Tokenliste aller SVWS-Apps; was nur SVWS Foto braucht, trägt das Präfix
+   --foto-.
 
-     • echtes Dark Mode, das dem Betriebssystem folgt – ohne helle Blitze
-     • dunkle, zum Theme passende Scrollleisten (statt heller Web-Scrollbars)
-     • Desktop-typische Dichte (14px-Basis) und Abstände
-     • kein Markieren/Ziehen von UI-Text (fühlt sich an wie eine App, nicht wie
-       eine Seite) – Eingabefelder bleiben natürlich markierbar
-
-   Farben stammen aus PrimeVue (--p-*) und passen sich damit automatisch dem
-   hell/dunkel-Modus an. EIGENE Markenfarben stehen zentral unter ":root"
-   (--brand-*) – nur dort anfassen, wenn ein Branding kommt.
+   Daneben die Details, die eine native Desktop-App von einer Website
+   unterscheiden: Desktop-Dichte (14px-Basis), schlanke Scrollleisten, kein
+   Markieren von UI-Text, knappe Schatten.
    ============================================================================ */
 
 :root {
-  /* --- Markenfarben (bei Branding NUR hier ändern) ------------------------
-     --brand-* zeigen standardmäßig auf die PrimeVue-Akzentfarbe (Blau, siehe
-     primevue.ts). Für eine feste Hausfarbe den var(...)-Verweis durch einen
-     eigenen Hex-Wert ersetzen, z. B.:  --brand-primary: #0057b8; */
-  --brand-primary: var(--p-primary-color);
-  --brand-primary-contrast: var(--p-primary-contrast-color);
-  --brand-primary-hover: var(--p-primary-emphasis-alt, var(--p-primary-color));
+  /* --- Gemeinsame Tokens der SVWS-Apps (ADR 0017) -------------------------- */
+  --accent: #059669;
+  --accent-hover: #047857;
+  --bg-a: #edfbf4;
+  --bg-b: #f0fdf9;
+  --surface: #ffffff;
+  --app-bg: #f8fafc;
+  --app-accent: #059669;
+  --app-ink: #1e293b;
+  --app-border: #cbd5e1;
 
-  /* Statusfarben der App an einer Stelle (werden in Komponenten genutzt). */
-  --brand-warning: var(--p-orange-500, #f97316);
-  --brand-danger: var(--p-red-500, #ef4444);
+  /* PrimeVue-Primärfarbe fest auf Emerald. */
+  --p-primary-color: #059669;
+  --p-primary-hover-color: #047857;
 
-  /* --- "Chrome"-Flächen (Toolbar & Statusleiste) -------------------------
-     Native Programme trennen die Fenster-Ränder (Werkzeug-/Statusleiste)
-     farblich leicht vom Inhalt ab. Helle Voreinstellung; der Dark-Mode-Wert
-     steht unten unter html.app-dark. Der feine Rahmen sorgt für die native
-     Kante. */
-  --brand-chrome-bg: #eef1f4;
-  --brand-chrome-border: var(--p-content-border-color, #dee2e6);
+  /* --- SVWS-Foto-Tokens ---------------------------------------------------- */
+  /* Schrift auf dem Akzent (Fortschrittsbalken). */
+  --foto-accent-ink: #ffffff;
+  /* Zurückgenommener Text: Hinweise, Beschriftungen, Zähler. */
+  --foto-muted: #64748b;
+  /* Platzhalter-Silhouette ohne Foto. */
+  --foto-placeholder: #94a3b8;
+  /* Werkzeug- und Statusleiste: leicht vom Inhalt abgesetzt. */
+  --foto-chrome-bg: #f1f5f9;
+  --foto-chrome-border: #cbd5e1;
+  /* Knapper Schatten wie bei einem nativen Fenster; der zweite Wert ist die
+     feine Kante, die den Rand auch auf dunklem Grund sichtbar hält. */
+  --foto-shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--app-border);
 
-  /* --- Erhabene Flächen (Anmeldekarte & künftige freistehende Panels) ----
-     Regel für BEIDE Modi: die erhabene Fläche ist HELLER als ihr Grund — so
-     wirkt sie erhaben statt eingelassen. Deshalb sind die Werte je Modus
-     gesetzt und nicht einfach vertauscht (der Dark-Mode-Wert steht unten). */
-  --brand-surface-raised: var(--p-surface-0, #ffffff);
-  --brand-surface-sunken: var(--p-surface-100, #f1f5f9);
+  /* Fachliche Farbsemantik — bewusst unabhängig vom Akzent (wie die
+     Notenfarben in SVWS-Prognos). */
+  --foto-ok: #22c55e; /* zugeordnet, gespeichert, Einwilligung liegt vor */
+  --foto-ok-ink: #16a34a; /* Haken als Symbol auf hellem Grund */
+  --foto-selected-bg: #dcfce7; /* Zeilenauswahl und Ablageziel beim Ziehen */
+  --foto-selected-ink: #052e16;
+  --foto-edited: #f97316; /* Foto wurde bearbeitet */
+  --foto-warning: #f97316;
+  --foto-link: #facc15; /* Verknüpfung Foto ↔ Zeile (pulsierend) */
+  --foto-pending: #eab308; /* Einwilligung nicht abgefragt */
+  --foto-danger: #ef4444; /* kein Foto, Entkoppeln, Fehler */
+  --foto-stage: #1f2937; /* Bühne hinter dem Zuschnitt */
 
-  /* Knapper Schatten für erhabene Flächen und Overlays — ein natives Fenster
-     wirft einen kurzen Schatten, keine große Web-Wolke. Der zweite Wert ist
-     die feine Kante, die den Rand auch auf dunklem Grund sichtbar hält. */
-  --brand-shadow-raised:
-    0 4px 12px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--p-content-border-color, rgba(0, 0, 0, 0.12));
-
-  /* --- Farbschema -------------------------------------------------------
-     Standard hell; im Dark Mode (.app-dark am <html>, s. useTheme.ts) auf
-     "dark" gestellt. So folgen auch die *nativen* Steuerelemente und
-     Scrollleisten der aktiven Theme-Wahl (nicht nur dem OS). */
   color-scheme: light;
 
   /* Desktop-Dichte: 14px lesen sich auf dem Desktop kompakter als die 16px
@@ -61,24 +63,35 @@
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
 
-  /* Gestochen scharfe Schrift auf HiDPI-/Retina-Displays. */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Dark Mode: dunklere Chrome-Fläche + native dunkle Controls/Scrollbars. */
-html.app-dark {
+:root.dark {
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --bg-a: #091c19;
+  --bg-b: #0c1a14;
+  --surface: #142b25;
+  --app-bg: #0d201c;
+  --app-accent: #34d399;
+  --app-ink: #f1f5f9;
+  --app-border: #2a4040;
+
+  --p-primary-color: #34d399;
+  --p-primary-hover-color: #6ee7b7;
+
+  --foto-accent-ink: #022c22;
+  --foto-muted: #94a3b8;
+  --foto-placeholder: #58756d;
+  --foto-chrome-bg: #0d201c;
+  --foto-chrome-border: #2a4040;
+  --foto-shadow-raised: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--app-border);
+
+  /* Die Auswahl bleibt auch im Dunkeln hell — Schriftfarbe gehört dazu. */
+  --foto-ok-ink: #4ade80;
+
   color-scheme: dark;
-
-  /* Etwas hellere Chrome-Fläche als der (dunkle) Inhalt => wirkt erhaben,
-     wie eine native Toolbar unter der Titelleiste. */
-  --brand-chrome-bg: #10192b;
-  --brand-chrome-border: color-mix(in srgb, var(--p-content-border-color, #334155) 70%, transparent);
-
-  /* Umgekehrte Reihenfolge der Flächen: im Dunkeln ist die erhabene Karte die
-     HELLERE, der Grund die dunklere Fläche. */
-  --brand-surface-raised: var(--p-surface-800, #1e293b);
-  --brand-surface-sunken: var(--p-surface-950, #020617);
 }
 
 *,
@@ -95,20 +108,35 @@ body,
 }
 
 body {
-  /* Hintergrund/Textfarbe aus dem Theme => dunkel im Dark Mode, hell im Light
-     Mode. Der allererste Anstrich (bevor JS lädt) wird in index.html gesetzt,
-     damit KEIN weißer Blitz entsteht. */
-  background: var(--p-content-background, #0b1220);
-  color: var(--p-text-color, #e5e7eb);
+  /* Emerald-Hintergrund der SVWS-Apps; im Dunkelmodus über die
+     :root.dark-Variablen. Der allererste Anstrich (bevor JS lädt) steht in
+     index.html, damit kein weißer Blitz entsteht. */
+  background:
+    radial-gradient(circle at 10% 20%, rgba(5, 150, 105, 0.1), transparent 38%),
+    radial-gradient(circle at 90% 15%, rgba(15, 143, 143, 0.1), transparent 30%),
+    linear-gradient(140deg, var(--bg-a), var(--bg-b));
+  color: var(--app-ink);
 
   /* Kein Gummiband-/Overscroll-Effekt – wirkt sonst wie eine scrollende Seite. */
   overscroll-behavior: none;
 }
 
+/* --- Native Pfeile in Zahlenfeldern ausblenden (ADR 0017) -------------------
+   Sie lassen sich per accent-color nicht zuverlässig färben. */
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 /* --- "App statt Website": UI-Text nicht markierbar ------------------------
    Desktop-Apps lassen Beschriftungen/Buttons nicht wie Fließtext markieren.
-   Wir schalten die Auswahl global aus und NUR für echte Eingaben wieder ein.
-   Zum Lockern (z. B. Namen kopierbar machen) diesen Block entfernen. */
+   Die Auswahl ist global aus und nur für echte Eingaben wieder an. */
 :root {
   -webkit-user-select: none;
   user-select: none;
@@ -132,21 +160,16 @@ img {
 }
 
 /* =============================================================================
-   Scrollleisten – dunkel und zum Theme passend
-   -----------------------------------------------------------------------------
-   Über color-scheme wären die nativen Scrollbars bereits dunkel; wir geben
-   ihnen zusätzlich eine schlanke, theme-treue Optik (WebView2/WKWebView/
-   WebKitGTK verstehen ::-webkit-scrollbar). Die Farben kommen aus den
-   PrimeVue-"surface"-Tokens und stimmen so in beiden Modi.
+   Scrollleisten – schlank und zum Erscheinungsbild passend
    ============================================================================ */
 
 /* Firefox / Standard */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--p-surface-500, #64748b) transparent;
+  scrollbar-color: var(--foto-placeholder) transparent;
 }
 
-/* Chromium-basierte WebViews (Windows WebView2, macOS/Linux WebKit) */
+/* Chromium (Electron) */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -155,14 +178,14 @@ img {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--p-surface-400, #94a3b8);
+  background: var(--foto-placeholder);
   border-radius: 8px;
   /* transparenter Rand + background-clip => schwebender, schlanker Griff */
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--p-surface-500, #64748b);
+  background: var(--foto-muted);
 }
 ::-webkit-scrollbar-corner {
   background: transparent;
@@ -172,14 +195,12 @@ img {
    Native Desktop-Dichte & flache Optik
    -----------------------------------------------------------------------------
    Web-UIs sind luftig und "schweben" auf Schatten. Desktop-Programme sind
-   dichter und flächig. Hier drehen wir die globalen PrimeVue-Komponenten in
-   Richtung nativer Listen/Menüs/Werkzeuge. (Layout-nahe Sachen wie Toolbar und
-   Statusleiste stehen in WorkspaceView.vue.)
+   dichter und flächig. Layout-nahe Regeln für Werkzeug- und Statusleiste
+   stehen in deren Komponenten.
    ============================================================================ */
 
 /* Sehr dichte Tabellenzeilen – native Listen (Explorer, Mail) zeigen viele
-   schmale Zeilen. Neben minimalem Padding drücken wir die Zeilenhöhe und die
-   Schrift leicht; das bringt die meiste Dichte, ohne die Lesbarkeit zu opfern. */
+   schmale Zeilen. */
 .p-datatable-table {
   font-size: 0.85rem;
 }
@@ -194,7 +215,7 @@ img {
   line-height: 1.2;
 }
 /* Icons/Badges in den Zellen nicht höher als der Text werden lassen, sonst
-   diktieren sie die Zeilenhöhe und die enge Einstellung verpufft. */
+   diktieren sie die Zeilenhöhe. */
 .p-datatable-tbody > tr > td .pi {
   font-size: 0.85rem;
   vertical-align: middle;
@@ -206,22 +227,20 @@ img {
   padding-block: 0.15rem;
 }
 
-/* Overlays: knapper Schatten statt großem Web-Schlagschatten – wirkt wie ein
-   natives Fenster, nicht wie eine schwebende Web-Karte. */
+/* Overlays: knapper Schatten statt großem Web-Schlagschatten. */
 .p-dialog,
 .p-menu,
 .p-contextmenu,
 .p-popover,
 .p-select-overlay,
 .p-multiselect-overlay {
-  box-shadow: var(--brand-shadow-raised);
+  box-shadow: var(--foto-shadow-raised);
 }
 
 /* --- Dialog-Schließen-Button: schlicht & flach ---------------------------
-   Statt des runden Vollton-Buttons mit Fokus-Glow (Web-Optik) nur ein
-   dezentes graues X. Beim Hover/Fokus lediglich ein zarter, in beiden Modi
-   passender Kreis. `!important`, um das Lara-Default sicher zu überschreiben.
-   (Farbwerte über --p-*: hell = dunkelgraues X, dunkel = hellgraues X.) */
+   Statt des runden Vollton-Buttons mit Fokus-Glow nur ein dezentes graues X,
+   bei Hover/Fokus ein zarter Kreis. `!important`, um das Aura-Default sicher
+   zu überschreiben. */
 .p-dialog-close-button {
   /* Quadratisch => der 50%-Radius ergibt einen echten Kreis (kein Oval). */
   width: 1.75rem !important;
@@ -231,7 +250,7 @@ img {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  color: var(--p-text-muted-color, #6c757d) !important;
+  color: var(--foto-muted) !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -243,7 +262,7 @@ img {
 .p-dialog-close-button:hover,
 .p-dialog-close-button:focus-visible {
   /* Zarter Kreis aus der Textfarbe – hell auf dunkel, dunkel auf hell. */
-  background: color-mix(in srgb, var(--p-text-color, #1f2937) 12%, transparent) !important;
-  color: var(--p-text-color, #1f2937) !important;
+  background: color-mix(in srgb, var(--app-ink) 12%, transparent) !important;
+  color: var(--app-ink) !important;
   outline: none !important;
 }

@@ -44,15 +44,15 @@ watch(
 }
 .caption {
   font-size: 0.85rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 .canvas-host {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0.5rem;
-  background: var(--p-content-background, #ffffff);
-  border: 1px solid var(--p-content-border-color, #dee2e6);
+  background: var(--surface);
+  border: 1px solid var(--app-border);
   border-radius: 6px;
   flex: 1 1 auto;
   min-height: 0;

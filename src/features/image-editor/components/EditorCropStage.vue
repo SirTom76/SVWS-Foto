@@ -83,13 +83,13 @@ defineExpose({
 }
 .caption {
   font-size: 0.85rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 .stage {
   flex: 1 1 auto;
   min-height: 0;
-  background: #1f2937;
-  border: 1px solid var(--p-content-border-color, #dee2e6);
+  background: var(--foto-stage);
+  border: 1px solid var(--app-border);
   border-radius: 6px;
   overflow: hidden;
 }

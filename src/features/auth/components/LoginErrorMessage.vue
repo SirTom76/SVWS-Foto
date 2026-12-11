@@ -53,13 +53,13 @@ const detailsLabel = computed(() => (showDetails.value ? 'Details ausblenden' : 
   display: flex;
   gap: 0.5rem;
   padding: 0.6rem 0.7rem;
-  border: 1px solid color-mix(in srgb, var(--brand-danger, #ef4444) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--foto-danger) 35%, transparent);
   border-radius: var(--p-border-radius-md, 4px);
-  background: color-mix(in srgb, var(--brand-danger, #ef4444) 8%, transparent);
+  background: color-mix(in srgb, var(--foto-danger) 8%, transparent);
   font-size: 0.85rem;
 }
 .login-error__icon {
-  color: var(--brand-danger, #ef4444);
+  color: var(--foto-danger);
   font-size: 0.95rem;
   line-height: 1.35;
   flex: none;
@@ -73,7 +73,7 @@ const detailsLabel = computed(() => (showDetails.value ? 'Details ausblenden' : 
 .login-error__headline {
   margin: 0;
   font-weight: 600;
-  color: var(--brand-danger, #ef4444);
+  color: var(--foto-danger);
 }
 /* Bewusst ein schlichter Textknopf statt eines PrimeVue-Buttons — ein voller
    Button neben dem Anmelde-Schalter zöge zu viel Aufmerksamkeit. */
@@ -86,19 +86,19 @@ const detailsLabel = computed(() => (showDetails.value ? 'Details ausblenden' : 
   border: none;
   background: none;
   font: inherit;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
   cursor: pointer;
 }
 .login-error__toggle:hover,
 .login-error__toggle:focus-visible {
-  color: var(--p-text-color, #1f2937);
+  color: var(--app-ink);
 }
 .login-error__toggle .pi {
   font-size: 0.7rem;
 }
 .login-error__details {
   margin: 0;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
   /* Lange URLs dürfen die Karte nicht breiter machen. */
   overflow-wrap: anywhere;
   /* Der Volltext ist der Beleg, den man kopieren und weitergeben will. */

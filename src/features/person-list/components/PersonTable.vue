@@ -90,8 +90,8 @@ const { assignmentMark, fotoIcon } = usePersonRowMarks();
 .drop-zone :deep(tr.is-drop-target > td),
 .drop-zone :deep(tr.p-datatable-row-selected > td),
 .drop-zone :deep(tr[data-p-selected='true'] > td) {
-  background-color: var(--p-green-100, #dcfce7);
-  color: var(--p-green-950, #052e16);
+  background-color: var(--foto-selected-bg);
+  color: var(--foto-selected-ink);
 }
 .student-table {
   flex: 1;
@@ -118,7 +118,7 @@ const { assignmentMark, fotoIcon } = usePersonRowMarks();
     outline-color: transparent;
   }
   50% {
-    outline-color: #facc15;
+    outline-color: var(--foto-link);
   }
 }
 @keyframes rowPulseTint {
@@ -127,7 +127,7 @@ const { assignmentMark, fotoIcon } = usePersonRowMarks();
     background-color: transparent;
   }
   50% {
-    background-color: color-mix(in srgb, #facc15 28%, transparent);
+    background-color: color-mix(in srgb, var(--foto-link) 28%, transparent);
   }
 }
 </style>

@@ -12,10 +12,10 @@ const status = ref<ConsentStatus>('unknown');
 
 /** Icon und Farbe je Einwilligungsstatus. */
 const ICONS: Readonly<Record<ConsentStatus, { icon: string; color: string }>> = {
-  granted: { icon: 'pi pi-check-circle', color: 'var(--p-green-500, #22c55e)' },
-  denied: { icon: 'pi pi-times-circle', color: 'var(--p-red-500, #ef4444)' },
-  notAsked: { icon: 'pi pi-question-circle', color: 'var(--p-yellow-500, #eab308)' },
-  unknown: { icon: 'pi pi-minus-circle', color: 'var(--p-text-muted-color, #9ca3af)' },
+  granted: { icon: 'pi pi-check-circle', color: 'var(--foto-ok)' },
+  denied: { icon: 'pi pi-times-circle', color: 'var(--foto-danger)' },
+  notAsked: { icon: 'pi pi-question-circle', color: 'var(--foto-pending)' },
+  unknown: { icon: 'pi pi-minus-circle', color: 'var(--foto-muted)' },
 };
 
 // `version` steigt, wenn die gewählte Einwilligungsart wechselt — dann muss

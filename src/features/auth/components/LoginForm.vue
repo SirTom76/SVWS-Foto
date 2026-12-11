@@ -88,9 +88,9 @@ function ensureScheme(): void {
    Web-Card. */
 .login-card {
   width: min(24rem, 90vw);
-  background: var(--brand-surface-raised, #fff);
+  background: var(--surface);
   border-radius: var(--p-border-radius-xl, 7px);
-  box-shadow: var(--brand-shadow-raised);
+  box-shadow: var(--foto-shadow-raised);
   overflow: hidden;
 }
 
@@ -102,7 +102,7 @@ function ensureScheme(): void {
   align-items: center;
   gap: 0.75rem;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--p-content-border-color, #dee2e6);
+  border-bottom: 1px solid var(--app-border);
 }
 .login-card__identity {
   display: flex;
@@ -118,7 +118,7 @@ function ensureScheme(): void {
 }
 .login-card__subtitle {
   font-size: 0.85rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
   margin: 0;
 }
 
@@ -136,13 +136,13 @@ function ensureScheme(): void {
   flex-direction: column;
   gap: 0.25rem;
   font-size: 0.85rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 .login-card__body label.login-card__checkbox {
   flex-direction: row;
   align-items: center;
   gap: 0.5rem;
-  color: var(--p-text-color, #1f2937);
+  color: var(--app-ink);
   margin-block: 0.15rem;
 }
 /* Der Anmelde-Schalter ist die einzige Handlung — er bekommt etwas Luft. */

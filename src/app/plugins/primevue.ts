@@ -1,51 +1,24 @@
 import type { App } from 'vue';
 import PrimeVue from 'primevue/config';
 import { definePreset } from '@primevue/themes';
-import Lara from '@primevue/themes/lara';
+import Aura from '@primevue/themes/aura';
 import Tooltip from 'primevue/tooltip';
 import ConfirmationService from 'primevue/confirmationservice';
 import ToastService from 'primevue/toastservice';
 import { PRIMEVUE_LOCALE_DE } from './primevue-locale-de';
 
 /**
- * Desktop-Preset "Lara Dark Blue".
+ * Preset der SVWS-Apps (ADR 0017): PrimeVue **Aura** mit seiner Standard-Primärfarbe
+ * Emerald. Die Farben der App selbst stehen als eigene CSS-Variablen in
+ * `styles/theme.css`; dort werden auch `--p-primary-color` und `--p-primary-hover-color`
+ * fest auf die Emerald-Werte der ADR gesetzt.
  *
- * Warum "Lara"? Von den PrimeVue-Presets (Aura, Lara, Nora, Material) wirkt
- * Lara mit seinen ruhigen, wenig gesättigten Flächen und klaren Kanten am
- * ehesten wie eine native Desktop-Anwendung – auf Windows 11 wie auf macOS.
- * Presets sind plattformunabhängig: dasselbe Lara läuft in der
- * Electron-Anwendung (Chromium) unter Windows und Linux sowie im Browser
- * identisch – ein eigenes "Linux-Preset" ist nicht nötig.
- *
- * "Dark Blue" = wir überschreiben nur die Akzentfarbe (primary) mit der
- * eingebauten Blau-Palette. Die neutralen Lara-Flächen ("surface") bleiben,
- * denn sie sind im Dark Mode bereits angenehm dunkel.
- *
- * BRANDING ÄNDERN: primary unten auf eine andere eingebaute Palette zeigen
- * lassen (z. B. '{indigo.500}', '{teal.500}') – oder feste Hex-Werte je Stufe
- * eintragen. Freie CSS-Markenvariablen liegen zusätzlich in styles/theme.css.
+ * Abweichend vom Web-Standard von Aura bleibt SVWS Foto ein dichtes Desktop-Werkzeug:
+ * kleinere Eckenradien und kompaktere Formularfelder (ADR 0017 von SVWS Foto).
  */
-const SvwsLaraDarkBlue = definePreset(Lara, {
+const SvwsAuraDesktop = definePreset(Aura, {
   semantic: {
-    primary: {
-      50: '{blue.50}',
-      100: '{blue.100}',
-      200: '{blue.200}',
-      300: '{blue.300}',
-      400: '{blue.400}',
-      500: '{blue.500}',
-      600: '{blue.600}',
-      700: '{blue.700}',
-      800: '{blue.800}',
-      900: '{blue.900}',
-      950: '{blue.950}',
-    },
-
-    /*
-     * Native Kanten: Desktop-Programme haben deutlich kleinere Radien als das
-     * runde Web-Lara. Kleinere Radien => Fenster/Felder wirken wie native
-     * Controls, nicht wie Web-Cards. (Diese Skala nutzen Panels/Overlays.)
-     */
+    /* Kleinere Radien: Fenster und Felder wirken wie native Steuerelemente. */
     borderRadius: {
       none: '0',
       xs: '2px',
@@ -56,11 +29,9 @@ const SvwsLaraDarkBlue = definePreset(Lara, {
     },
 
     /*
-     * Kompakte, DESKTOP-taugliche Formfelder (Web-Lara ist zu luftig).
-     * `paddingY` bestimmt die Höhe von Eingabefeldern UND Buttons (Button
-     * erbt `form.field.padding.y`). Der SelectButton (ToggleButton) erbt das
-     * NICHT — sein Padding wird deshalb unten unter `components.togglebutton`
-     * auf denselben Wert gesetzt, damit alle Controls gleich hoch bleiben.
+     * Kompakte Formularfelder. `paddingY` bestimmt die Höhe von Eingabefeldern und
+     * Schaltflächen (Button erbt `form.field.padding.y`). Der SelectButton erbt das
+     * nicht — sein Padding steht unten unter `components.togglebutton`.
      */
     formField: {
       borderRadius: '4px',
@@ -74,17 +45,59 @@ const SvwsLaraDarkBlue = definePreset(Lara, {
       style: 'solid',
       offset: '2px',
     },
+
+    /*
+     * Dunkle Flächen Emerald-getönt statt Aura-Zink, damit PrimeVue-Komponenten zu den
+     * Flächen der ADR passen: 900 = `--surface`, 700 = `--app-border`, 950 nahe `--bg-a`.
+     */
+    colorScheme: {
+      /*
+       * Primärfarbe wie in ADR 0017: Emerald-600/700 hell, Emerald-400/300 dunkel. Aura
+       * nimmt sonst Emerald-500 bzw. -400 — und seine eigenen :root-Variablen schlagen
+       * eine gleichrangige CSS-Regel in theme.css.
+       */
+      light: {
+        primary: {
+          color: '{primary.600}',
+          hoverColor: '{primary.700}',
+          activeColor: '{primary.800}',
+        },
+      },
+      dark: {
+        primary: {
+          color: '{primary.400}',
+          hoverColor: '{primary.300}',
+          activeColor: '{primary.200}',
+        },
+        surface: {
+          0: '#ffffff',
+          50: '#f2f5f4',
+          100: '#e5ebe9',
+          200: '#cbd6d3',
+          300: '#a6b8b3',
+          400: '#7d968f',
+          500: '#58756d',
+          600: '#3d5a52',
+          700: '#2a4040',
+          800: '#1f3a33',
+          900: '#142b25',
+          950: '#091c19',
+        },
+      },
+    },
   },
   components: {
     /*
-     * ToggleButton/SelectButton hat ein FESTES Padding (Token liegt unter
-     * `root.padding`) und folgt nicht dem Formfeld. Damit der Modus-Umschalter
-     * exakt so hoch ist wie die Buttons "Ordner…"/"Alle aufheben", hier
-     * dieselbe vertikale Größe (0.35rem) wie das Button-/Formfeld-Padding.
+     * Der Aura-ToggleButton hat einen Rahmen (`root.padding`) und darin eine Fläche
+     * (`content.padding`). Beide zusammen ergeben vertikal 0.35rem — dieselbe Höhe wie
+     * Schaltflächen und Formularfelder.
      */
     togglebutton: {
       root: {
-        padding: '0.35rem 0.7rem',
+        padding: '0.1rem',
+      },
+      content: {
+        padding: '0.25rem 0.6rem',
       },
     },
   },
@@ -94,18 +107,15 @@ const SvwsLaraDarkBlue = definePreset(Lara, {
 export function installPrimeVue(app: App): void {
   app.use(PrimeVue, {
     theme: {
-      preset: SvwsLaraDarkBlue,
+      preset: SvwsAuraDesktop,
       options: {
         /*
-         * Klassenbasierter Dark Mode: die Dark-Tokens greifen, sobald '.app-dark'
-         * am <html> hängt. Gesetzt wird die Klasse von useTheme() (shared/
-         * composables/useTheme.ts) und – blitzfrei vor dem ersten Paint – vom
+         * Klassenbasierter Dunkelmodus wie in allen SVWS-Apps: Die Dark-Tokens greifen,
+         * sobald `.dark` am <html> hängt. Gesetzt wird die Klasse von useTheme()
+         * (shared/composables/useTheme.ts) und — vor dem ersten Anstrich — vom
          * Inline-Skript in index.html.
-         *
-         * Warum Klasse statt 'system'? So folgt die App per Default dem OS,
-         * lässt sich aber über den Umschalt-Button FEST auf hell/dunkel stellen.
          */
-        darkModeSelector: '.app-dark',
+        darkModeSelector: '.dark',
       },
     },
     locale: PRIMEVUE_LOCALE_DE,

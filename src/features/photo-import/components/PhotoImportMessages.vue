@@ -66,6 +66,6 @@ const staging = usePhotoStagingStore();
   flex-direction: column;
   gap: 0.25rem;
   font-size: 0.85rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 </style>

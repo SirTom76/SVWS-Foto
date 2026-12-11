@@ -74,9 +74,8 @@ async function onSubmit(credentials: LoginCredentials): Promise<void> {
   align-items: center;
   justify-content: center;
   height: 100%;
-  /* Eingelassener Grund, damit die Anmeldekarte darauf erhaben wirkt
-     (Tokens siehe app/styles/theme.css). */
-  background: var(--brand-surface-sunken, #f1f5f9);
+  /* Kein eigener Grund: Der Emerald-Hintergrund des body (ADR 0017) scheint
+     durch, die Anmeldekarte liegt als Fläche darauf. */
 }
 .login-view__column {
   display: flex;

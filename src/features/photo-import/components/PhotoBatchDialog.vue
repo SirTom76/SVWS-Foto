@@ -134,7 +134,7 @@ const canStart = computed(() => props.count > 0 && !props.isRunning && !isNothin
 }
 .hint {
   font-size: 0.8rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 .row {
   display: flex;
@@ -149,6 +149,6 @@ const canStart = computed(() => props.count > 0 && !props.isRunning && !isNothin
 }
 .label {
   font-size: 0.9rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 </style>

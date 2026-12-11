@@ -86,13 +86,13 @@ withDefaults(
 }
 /* Der Rahmen tritt zurück, damit das Zeichen die Aussage trägt. */
 .assignment-mark__portrait {
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
   opacity: 0.7;
 }
 .assignment-mark--assigned .assignment-mark__badge {
-  color: var(--p-green-600, #16a34a);
+  color: var(--foto-ok-ink);
 }
 .assignment-mark--decoupled .assignment-mark__badge {
-  color: var(--brand-danger, #ef4444);
+  color: var(--foto-danger);
 }
 </style>

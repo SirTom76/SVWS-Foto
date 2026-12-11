@@ -44,7 +44,7 @@ const emit = defineEmits<{ 'update:visible': [value: boolean] }>();
 }
 .beschreibung {
   margin: 0 0 1rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 dl {
   display: grid;
@@ -54,7 +54,7 @@ dl {
 }
 dt {
   font-weight: 600;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 dd {
   margin: 0;
@@ -63,6 +63,6 @@ dd {
 .copyright {
   margin: 1rem 0 0;
   font-size: 0.8rem;
-  color: var(--p-text-muted-color, #6c757d);
+  color: var(--foto-muted);
 }
 </style>
