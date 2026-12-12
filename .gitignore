@@ -8,7 +8,6 @@ release/
 # Lokale Arbeitsordner (nicht im Repo)
 screenshots-tmp/
 
-# MediaPipe-WASM-Runtime: Vendor-Content aus @mediapipe/tasks-vision, wird per
-# scripts/copy-mediapipe-wasm.mjs (postinstall/build) erzeugt. Das BlazeFace-Modell
-# unter public/models/ bleibt dagegen im Repo.
-public/mediapipe/wasm/
+# Dateien der Gesichtserkennung: werden per scripts/copy-mediapipe-wasm.mjs (postinstall/build)
+# aus @mediapipe/tasks-vision und vendor/mediapipe/ erzeugt. Das Modell selbst liegt in vendor/.
+public/mediapipe/

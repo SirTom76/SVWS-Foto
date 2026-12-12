@@ -45,6 +45,12 @@
   </head>
   <body>
     <div id="app"></div>
+    <!--
+      Optionale Vorbelegung von Serveradresse und Schema durch die SVWS-Tools (deren ADR 002):
+      setzt window.SVWS_TOOLS_CONFIG. Fehlt die Datei (eigenständiger Betrieb, Desktop-App),
+      bleibt es bei den eigenen Standardwerten.
+    -->
+    <script src="../start/svws-tools-config.js"></script>
     <script type="module" src="/src/app/main.ts"></script>
   </body>
 </html>

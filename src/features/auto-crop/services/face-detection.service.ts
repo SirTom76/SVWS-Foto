@@ -1,18 +1,12 @@
 import type { FaceDetector } from '@mediapipe/tasks-vision';
 import { ImageError } from '@/shared/services/image-error.service';
-import { assetUrl } from '@/shared/utils/asset-url';
 import { decodeImage } from '@/shared/utils/decode-image';
 import type { ImageSize } from '@/shared/types/photo-edit.types';
 import type { FaceBox } from '../types/auto-crop.types';
 import { FaceBoxService, type DetectionLike } from './face-box.service';
 import { FaceTilingService } from './face-tiling.service';
+import { MediapipeAssetsService } from './mediapipe-assets.service';
 
-/**
- * Lokal gebündelte WASM-Runtime bzw. BlazeFace-Modell (offline, keine Netzabfrage).
- * Relativ zum Dokument aufgelöst (siehe {@link assetUrl}), nie vom Wurzelverzeichnis.
- */
-const WASM_PATH = 'mediapipe/wasm';
-const MODEL_PATH = 'models/blaze_face_short_range.tflite';
 const MIN_CONFIDENCE = 0.5;
 /** Größte Kantenlänge, mit der eine Kachel dem Modell vorgelegt wird. */
 const TILE_DRAW_SIZE = 256;
@@ -40,10 +34,12 @@ export class FaceDetectionService {
   /**
    * @param boxes - Umrechnung der Modellausgabe
    * @param tiling - Kachelsuche für Gesichter, die im Gesamtbild zu klein sind
+   * @param assets - lädt WASM-Runtime und Modell aus den gebündelten Dateien
    */
   constructor(
     private readonly boxes: FaceBoxService = new FaceBoxService(),
-    private readonly tiling: FaceTilingService = new FaceTilingService()
+    private readonly tiling: FaceTilingService = new FaceTilingService(),
+    private readonly assets: MediapipeAssetsService = new MediapipeAssetsService()
   ) {}
 
   /**
@@ -114,12 +110,16 @@ export class FaceDetectionService {
   /** Lädt die Runtime dynamisch (eigener Chunk) und erzeugt den Detektor. */
   private async createDetector(): Promise<FaceDetector> {
     const { FaceDetector, FilesetResolver } = await import('@mediapipe/tasks-vision');
-    const vision = await FilesetResolver.forVisionTasks(assetUrl(WASM_PATH));
-    return FaceDetector.createFromOptions(vision, {
-      baseOptions: { modelAssetPath: assetUrl(MODEL_PATH) },
-      runningMode: 'IMAGE',
-      minDetectionConfidence: MIN_CONFIDENCE,
-    });
+    const assets = await this.assets.load(() => FilesetResolver.isSimdSupported());
+    try {
+      return await FaceDetector.createFromOptions(assets.fileset, {
+        baseOptions: { modelAssetBuffer: assets.model },
+        runningMode: 'IMAGE',
+        minDetectionConfidence: MIN_CONFIDENCE,
+      });
+    } finally {
+      assets.release();
+    }
   }
 
   /**

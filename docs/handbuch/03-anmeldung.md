@@ -11,7 +11,7 @@ SVWS-Client** an.
 
 | Feld | Beschreibung | Beispiel |
 |---|---|---|
-| **Serveradresse** | Adresse des SVWS-Servers. `https://` ist bereits vorgegeben. | `https://svws.beispielschule.example` |
+| **Serveradresse** | Adresse des SVWS-Servers. `https://` ist bereits vorgegeben; als Teil der SVWS-Tools ist die Adresse ggf. schon eingetragen ([Kapitel 2](02-installation-start.md#als-teil-der-svws-tools)). | `https://svws.beispielschule.example` |
 | **Datenbankschema** | Das Schema (Mandant) Ihrer Schule. | `gymabc` |
 | **Benutzername** | Ihr SVWS-Benutzername. | |
 | **Kennwort** | Ihr SVWS-Kennwort. | |

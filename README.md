@@ -64,7 +64,8 @@ npm run dev
 ```
 
 Die App läuft im Vite-Dev-Server unter `http://localhost:1420`. `npm install` kopiert dabei die
-MediaPipe-WASM-Runtime nach `public/mediapipe/wasm/` (nicht im Repository).
+MediaPipe-WASM-Runtime und das Modell der Gesichtserkennung nach `public/mediapipe/` (nicht im
+Repository).
 
 Ohne SVWS-Server:
 
@@ -230,6 +231,10 @@ npm run preview
 - `docs/datenschutz.md` wird beim Build in die App eingebettet.
 - Im Browser greift die Same-Origin-Policy: Die Web-App erreicht nur einen SVWS-Server unter
   demselben Ursprung. Für fremde Server ist die Desktop-App gedacht.
+- Als Teil der SVWS-Tools liegt die Web-App unter `/app/foto/` des SVWS-Servers. Dort werden nur
+  bestimmte Dateiendungen ausgeliefert; die Dateien der Gesichtserkennung enden deshalb alle auf
+  `.js`. `index.html` bindet optional `../start/svws-tools-config.js` ein und übernimmt daraus
+  Serveradresse und Schema als Vorbelegung ([ADR 0018](docs/adr/0018-einbindung-svws-tools.md)).
 
 Anwenderseitig ist die Installation im [Handbuch, Kapitel 2](docs/handbuch/02-installation-start.md)
 beschrieben.
@@ -356,6 +361,7 @@ Die Architekturentscheidungen stehen in [`docs/adr/`](docs/adr/):
 | [0015](docs/adr/0015-keine-bildautomatik.md) | Keine automatische Belichtungs- und Farbkorrektur |
 | [0016](docs/adr/0016-design.md) | Design: PrimeVue Lara mit Akzent „Dark Blue“ (ersetzt durch 0017) |
 | [0017](docs/adr/0017-design-system.md) | Design-System der SVWS-Apps (Aura, Emerald) |
+| [0018](docs/adr/0018-einbindung-svws-tools.md) | Einbindung in die SVWS-Tools (Auslieferung unter `/app/`, Vorbelegung) |
 
 ## Hinweise für Beiträge
 

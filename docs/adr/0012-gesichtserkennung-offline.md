@@ -16,11 +16,13 @@ dürfen das Gerät nicht verlassen, und zur Laufzeit soll keine Verbindung zu Dr
 - Erkannt wird mit **MediaPipe BlazeFace** (`@mediapipe/tasks-vision`) als **WebAssembly im
   Browser-Kontext**. Es gibt keine Netzabfrage außer zum eigenen Server.
 - Zwei Arten von Dateien, bewusst unterschiedlich behandelt:
-  - Das **Modell** `public/models/blaze_face_short_range.tflite` (rund 224 KB) liegt im
+  - Das **Modell** `vendor/mediapipe/blaze_face_short_range.tflite` (rund 224 KB) liegt im
     Repository.
-  - Die **WASM-Runtime** (rund 21 MB) liegt nicht im Repository. Sie wird von
-    `scripts/copy-mediapipe-wasm.mjs` aus `node_modules` nach `public/mediapipe/wasm/` kopiert —
-    als `postinstall` und vor `dev`/`build`. Nach einem frischen Klon genügt `npm install`.
+  - Die **WASM-Runtime** (rund 21 MB) liegt nicht im Repository; sie stammt aus `node_modules`.
+  - `scripts/copy-mediapipe-wasm.mjs` legt beides nach `public/mediapipe/` — als `postinstall`
+    und vor `dev`/`build`. Nach einem frischen Klon genügt `npm install`. Die Dateien enden dort
+    alle auf `.js`, auch die Binärdateien; warum, steht in
+    [ADR 0018](0018-einbindung-svws-tools.md).
 - MediaPipe wird erst bei Bedarf geladen (`import()`), und die Anwendung hält **einen** Detektor;
   parallele Aufrufe teilen sich denselben Ladevorgang.
 - Die Erkennung liefert nur Daten (Gesichtsbox, Augenpunkte, Punktwert). Daraus berechnen reine

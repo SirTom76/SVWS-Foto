@@ -6,8 +6,8 @@ SVWS Foto steht unter der [BSD-3-Clause-Lizenz](LICENSE). Das Programm enthält 
 
 | Bestandteil | Herkunft | Lizenz |
 |---|---|---|
-| BlazeFace-Modell `public/models/blaze_face_short_range.tflite` (Gesichtserkennung) | Google, MediaPipe Model Zoo | Apache-2.0 |
-| MediaPipe-Tasks-Vision-WASM (Laufzeit der Gesichtserkennung, beim Bauen aus dem npm-Paket `@mediapipe/tasks-vision` nach `public/mediapipe/wasm/` kopiert) | Google, MediaPipe | Apache-2.0 |
+| BlazeFace-Modell `vendor/mediapipe/blaze_face_short_range.tflite` (Gesichtserkennung) | Google, MediaPipe Model Zoo | Apache-2.0 |
+| MediaPipe-Tasks-Vision-WASM (Laufzeit der Gesichtserkennung, beim Bauen aus dem npm-Paket `@mediapipe/tasks-vision` nach `public/mediapipe/` kopiert) | Google, MediaPipe | Apache-2.0 |
 
 Der Text der Apache License 2.0 steht unter <https://www.apache.org/licenses/LICENSE-2.0>. Beide Dateien werden unverändert ausgeliefert und laufen vollständig offline.
 
